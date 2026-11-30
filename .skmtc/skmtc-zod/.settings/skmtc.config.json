@@ -1,5 +1,6 @@
 {
   "settings": {
-    "basePath": "./skmtc-zod-output"
+    "basePath": "./skmtc-zod-output",
+    "skip": ["@skmtc/gen-typescript"]
   }
 }

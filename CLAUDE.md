@@ -39,7 +39,7 @@ Each Node.js tool folder is a React+Vite project with `schemas/github-openapi.js
 
 - **One document.** `.skmtc/skmtc-zod/openapi.json` and the five `schemas/github-openapi.json` files are the same bytes. If you replace one, replace all six.
 - **Latest versions of every tool**, not only of one. Versions are pinned exactly: in each `package.json`, in `.skmtc/skmtc-zod/deno.json`, and the Skmtc CLI in `benchmark.sh`.
-- **Equal work, default options.** Each tool writes one Zod schema for each component schema and nothing for the operations. That is what `@skmtc/gen-zod` writes; the other three have an option for it (see each config file). No other option is set.
+- **Equal work, default options.** Each tool writes one Zod schema for each component schema and nothing for the operations. That is what openapi-to-zod-schema writes, and the others have an option for it (see each config file). gen-zod needs `@skmtc/gen-typescript` in the project, and `settings.skip` keeps that generator from writing a type for every schema. No other option is set.
 - **A run starts clean.** `benchmark.sh` removes each tool's output and lock file before every timed run.
 - **A tool is added only if it does the same work**: it is maintained, writes Zod 4, and can be limited to the component schemas. The README lists the tools left out, each with its reason.
 - **Say what each tool writes.** `update-readme.js` counts each tool's files and bytes. If a tool's file count is far from the number of component schemas, its config no longer does what the README says.
@@ -60,7 +60,7 @@ deno run --no-config -A --unstable-worker-options jsr:@skmtc/cli@<version> gener
 
 ## Updating a tool
 
-- **Skmtc:** set the CLI version in `benchmark.sh`. To move the generator, run the CLI's `install @skmtc/gen-zod skmtc-zod` and commit `.skmtc/skmtc-zod/deno.json` and `deno.lock`.
+- **Skmtc:** set the CLI version in `benchmark.sh`. To move the generators, run the CLI's `install @skmtc/gen-zod @skmtc/gen-typescript skmtc-zod` and commit `.skmtc/skmtc-zod/deno.json` and `deno.lock`. Then run it once: it must write 870 files with no error. A failed run is fast, so do not time a tool before you check its output.
 - **Orval, Kubb, Hey API:** set the version in the tool's `package.json`, run `pnpm install`, and read the tool's migration notes: Kubb 5 changed its packages and its config.
 
 Generated files are not committed.

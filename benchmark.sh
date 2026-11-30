@@ -17,7 +17,7 @@ RESULTS_JSON="benchmark-results.json"
 #   --no-config: Deno must not read this repository's package.json.
 #   --minimum-dependency-age=0: Deno 2.9+ refuses a release that is less
 #     than a day old without it.
-SKMTC="deno run --no-config -A --unstable-worker-options --minimum-dependency-age=0 jsr:@skmtc/cli@0.12.4"
+SKMTC="deno run --no-config -A --unstable-worker-options --minimum-dependency-age=0 jsr:@skmtc/cli@0.15.10"
 
 # Kubb sends anonymous telemetry over the network unless this is set.
 export KUBB_DISABLE_TELEMETRY=1
@@ -30,7 +30,8 @@ $SKMTC generate skmtc-zod .skmtc/skmtc-zod/openapi.json > /dev/null
 
 # Each timed run starts with no output and no lock file from the run before.
 # Skmtc and Kubb each keep a record of the files they wrote.
-PREPARE='rm -rf skmtc-zod-output orval-zod/src/gen/* kubb-zod/src/gen/* openapi-ts-zod/src/client/* typed-openapi-zod/src/gen/* openapi-to-zod-schema-zod/src/gen/* && rm -f .skmtc/skmtc-zod/.settings/generated.lock.json .skmtc/skmtc-zod/.settings/manifest.json kubb-zod/kubb-lock.json'
+# openapi-to-zod-schema does not create its output folder, so `mkdir` does.
+PREPARE='rm -rf skmtc-zod-output orval-zod/src/gen/* kubb-zod/src/gen/* openapi-ts-zod/src/client/* typed-openapi-zod/src/gen/* openapi-to-zod-schema-zod/src/gen/* && rm -f .skmtc/skmtc-zod/.settings/generated.lock.json .skmtc/skmtc-zod/.settings/manifest.json kubb-zod/kubb-lock.json && mkdir -p openapi-to-zod-schema-zod/src/gen'
 
 hyperfine \
   --runs 10 \

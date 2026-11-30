@@ -101,7 +101,7 @@ Each tool writes one Zod 4 schema for each component schema of the document, and
 
 | Tool | Configuration | Command |
 |------|---------------|---------|
-| **Skmtc** | [`.skmtc/skmtc-zod/`](.skmtc/skmtc-zod/): a project with the published `@skmtc/gen-zod` generator | `skmtc generate skmtc-zod .skmtc/skmtc-zod/openapi.json` |
+| **Skmtc** | [`.skmtc/skmtc-zod/`](.skmtc/skmtc-zod/): a project with the published `@skmtc/gen-zod` generator. gen-zod needs `@skmtc/gen-typescript` in the project, for the types of some recursive schemas. `settings.skip` keeps it from writing a type for every schema, and it writes none for this document | `skmtc generate skmtc-zod .skmtc/skmtc-zod/openapi.json` |
 | **Orval** | [`orval-zod/orval.config.mjs`](orval-zod/orval.config.mjs): `schemas` of type `zod` with no client target, and a filter that reads no operation and keeps every schema | `orval --project github` |
 | **Kubb** | [`kubb-zod/kubb.config.ts`](kubb-zod/kubb.config.ts): `pluginZod` with every path excluded | `kubb generate` |
 | **Hey API** | [`openapi-ts-zod/openapi-ts.config.ts`](openapi-ts-zod/openapi-ts.config.ts): the `zod` plugin with definitions only | `openapi-ts` |
