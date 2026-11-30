@@ -8,37 +8,37 @@ Everything between the two markers below is written by `./benchmark.sh` from the
 
 ## Key Findings
 
-- **Fastest:** openapi-to-zod-schema, with a mean of **0.68s**
-- Skmtc takes **1.9x** as long (1.29s)
+- **Fastest:** openapi-to-zod-schema, with a mean of **0.67s**
+- Skmtc takes **1.3x** as long (0.90s)
 - typed-openapi takes **2.6x** as long (1.75s)
-- Hey API (openapi-ts) takes **3.7x** as long (2.53s)
-- Kubb takes **3.8x** as long (2.55s)
-- Orval takes **4.0x** as long (2.73s)
-- **Lowest standard deviation:** openapi-to-zod-schema (0.014s)
+- Kubb takes **3.7x** as long (2.50s)
+- Hey API (openapi-ts) takes **3.7x** as long (2.52s)
+- Orval takes **3.9x** as long (2.64s)
+- **Lowest standard deviation:** openapi-to-zod-schema (0.026s)
 - Each tool writes the same thing: one Zod schema for each component schema of the document
 
 ## Results Summary
 
 | Rank | Tool | Version | Mean | Min | Max | Std Dev | Relative |
 |------|------|---------|------|-----|-----|---------|----------|
-| 🥇 #1 | openapi-to-zod-schema | 2.1.0 | 0.677s | 0.659s | 0.701s | 0.014s | **1.0x** (fastest) |
-| 🥈 #2 | Skmtc | CLI 0.12.4, gen-zod 0.6.1 | 1.285s | 1.203s | 1.439s | 0.069s | 1.9x |
-| 🥉 #3 | typed-openapi | 4.1.0 | 1.750s | 1.665s | 1.823s | 0.050s | 2.6x |
-| #4 | Hey API (openapi-ts) | 0.99.0 | 2.532s | 2.462s | 2.705s | 0.075s | 3.7x |
-| #5 | Kubb | 5.28.1, plugin-zod 5.13.3 | 2.547s | 2.466s | 2.717s | 0.072s | 3.8x |
-| #6 | Orval | 8.49.0 | 2.734s | 2.654s | 2.806s | 0.048s | 4.0x |
+| 🥇 #1 | openapi-to-zod-schema | 2.1.0 | 0.671s | 0.649s | 0.724s | 0.026s | **1.0x** (fastest) |
+| 🥈 #2 | Skmtc | CLI 0.15.10, gen-zod 0.6.10 | 0.896s | 0.859s | 0.976s | 0.034s | 1.3x |
+| 🥉 #3 | typed-openapi | 4.1.0 | 1.746s | 1.710s | 1.843s | 0.039s | 2.6x |
+| #4 | Kubb | 5.29.1, plugin-zod 5.13.5 | 2.496s | 2.394s | 2.645s | 0.070s | 3.7x |
+| #5 | Hey API (openapi-ts) | 0.99.0 | 2.516s | 2.385s | 2.663s | 0.090s | 3.7x |
+| #6 | Orval | 8.51.0 | 2.643s | 2.582s | 2.800s | 0.073s | 3.9x |
 
 ## Performance Visualization
 
 ```
 🚀 Generation Time Comparison (lower is better)
 
-openapi-to-zod-schema 0.68s   ███████████▍ 1.0x
-skmtc-zod             1.29s   █████████████████████▌ 1.9x
-typed-openapi-zod     1.75s   █████████████████████████████▎ 2.6x
-openapi-ts-zod        2.53s   ██████████████████████████████████████████▎ 3.7x
-kubb-zod              2.55s   ██████████████████████████████████████████▌ 3.8x
-orval-zod             2.73s   █████████████████████████████████████████████▋ 4.0x
+openapi-to-zod-schema 0.67s   ███████████▎ 1.0x
+skmtc-zod             0.90s   ███████████████ 1.3x
+typed-openapi-zod     1.75s   █████████████████████████████▏ 2.6x
+kubb-zod              2.50s   █████████████████████████████████████████▋ 3.7x
+openapi-ts-zod        2.52s   ██████████████████████████████████████████ 3.7x
+orval-zod             2.64s   ████████████████████████████████████████████▏ 3.9x
                               ◺ 0.00                                      3.00 ◿
 ```
 
@@ -60,8 +60,8 @@ output is larger.
 | openapi-to-zod-schema | 1 | 1.4 MB |
 | Skmtc | 870 | 1.3 MB |
 | typed-openapi | 2 | 3.9 MB |
-| Hey API (openapi-ts) | 1 | 1.8 MB |
 | Kubb | 877 | 2.5 MB |
+| Hey API (openapi-ts) | 1 | 1.8 MB |
 | Orval | 871 | 9.3 MB |
 
 ### Test Environment
@@ -71,7 +71,7 @@ output is larger.
 - **A run** is the whole command a user types, from process start to exit. Each run starts with no output and no lock file from the run before.
 - **Machine:** Apple M1 Max, 10 cores, 32 GB, darwin arm64
 - **Runtimes:** Node.js 24.13.1, Deno 2.9.8
-- **Last Updated:** 2026-11-27
+- **Last Updated:** 2026-11-30
 
 <!-- BENCHMARK_RESULTS_END -->
 
